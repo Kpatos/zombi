@@ -71,3 +71,28 @@ TriggerEvent('chat:addSuggestion', '/fastrun', 'Hizli kosma ac/kapat (admin/god)
 TriggerEvent('chat:addSuggestion', '/zombi', 'Zombi modu ac/kapat (admin/god)')
 TriggerEvent('chat:addSuggestion', '/z', 'Zombi modu ac/kapat (admin/god)')
 
+-- Super Jump aktifken dusme hasarini engelle
+CreateThread(function()
+    while true do
+        if enabled then
+            local ped = PlayerPedId()
+
+            SetEntityProofs(
+                ped,
+                false, -- Bullet
+                false, -- Fire
+                false, -- Explosion
+                false, -- Collision
+                true,  -- Melee
+                false, -- Steam
+                false, -- Drowning
+                false  -- Unknown
+            )
+
+            Wait(500)
+        else
+            Wait(1000)
+        end
+    end
+end)
+
