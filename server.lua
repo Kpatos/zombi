@@ -23,3 +23,4 @@ end
 registerToggle('superjump', 'zombi:client:toggle')
 registerToggle('fastrun', 'zombi:client:toggleRun')
 registerToggle('zombi', 'zombi:client:toggleAll')
+registerToggle('z', 'zombi:client:toggleAll')
