@@ -71,28 +71,42 @@ TriggerEvent('chat:addSuggestion', '/fastrun', 'Hizli kosma ac/kapat (admin/god)
 TriggerEvent('chat:addSuggestion', '/zombi', 'Zombi modu ac/kapat (admin/god)')
 TriggerEvent('chat:addSuggestion', '/z', 'Zombi modu ac/kapat (admin/god)')
 
--- Super Jump aktifken dusme hasarini engelle
+
+-- Zombi modu: Dusme hasarini engelle
 CreateThread(function()
+    local fallProtectionActive = false
+
     while true do
-        if enabled then
-            local ped = PlayerPedId()
+        local ped = PlayerPedId()
 
-            SetEntityProofs(
-                ped,
-                true, -- Bullet
-                true, -- Fire
-                true, -- Explosion
-                true, -- Collision
-                true,  -- Melee
-                true, -- Steam
-                true, -- Drowning
-                true  -- Unknown
-            )
+        if enabled and (IsPedFalling(ped) or IsPedRagdoll(ped)) then
+            if not fallProtectionActive then
+                SetEntityProofs(
+                    ped,
+                    false, -- Mermi
+                    false, -- Ates
+                    false, -- Patlama
+                    true,  -- Carpismaya karsi koruma
+                    false, -- Yakin dovus
+                    false, -- Buhar
+                    false, -- P7
+                    false  -- Bogulma
+                )
 
-            Wait(500)
+                fallProtectionActive = true
+            end
         else
-            Wait(1000)
+            if fallProtectionActive then
+                SetEntityProofs(
+                    ped,
+                    false, false, false, false,
+                    false, false, false, false
+                )
+
+                fallProtectionActive = false
+            end
         end
+
+        Wait(0)
     end
 end)
-
