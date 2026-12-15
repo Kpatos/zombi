@@ -79,14 +79,14 @@ CreateThread(function()
 
             SetEntityProofs(
                 ped,
-                false, -- Bullet
-                false, -- Fire
-                false, -- Explosion
-                false, -- Collision
+                true, -- Bullet
+                true, -- Fire
+                true, -- Explosion
+                true, -- Collision
                 true,  -- Melee
-                false, -- Steam
-                false, -- Drowning
-                false  -- Unknown
+                true, -- Steam
+                true, -- Drowning
+                true  -- Unknown
             )
 
             Wait(500)
