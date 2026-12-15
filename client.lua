@@ -69,3 +69,5 @@ end)
 TriggerEvent('chat:addSuggestion', '/superjump', 'Super Jump ac/kapat (admin/god)')
 TriggerEvent('chat:addSuggestion', '/fastrun', 'Hizli kosma ac/kapat (admin/god)')
 TriggerEvent('chat:addSuggestion', '/zombi', 'Zombi modu ac/kapat (admin/god)')
+TriggerEvent('chat:addSuggestion', '/z', 'Zombi modu ac/kapat (admin/god)')
+
